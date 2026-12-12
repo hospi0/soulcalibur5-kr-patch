@@ -1,6 +1,6 @@
 # 소울칼리버 V (PS3) 한글 패치
 
-> **내려받기:** [릴리즈 페이지](https://github.com/hospi0/soulcalibur5-kr-patch/releases/latest) — v0.9.
+> **내려받기:** [릴리즈 페이지](https://github.com/hospi0/soulcalibur5-kr-patch/releases/latest) — v0.91.
 > 북미판 디스크(BLUS30736)용, **게임 버전 1.03(업데이트 설치)에서 RPCS3 로 확인**했습니다(업데이트 없는 1.00 은 시험하지 않음).
 > 적용 방법·원본 MD5 는 묶음의 readme.txt 에 있습니다.
 >
@@ -8,7 +8,7 @@
 
 ## 적용
 
-1. `SoulCalibur5_PS3_KR_v0.9.zip` 을 풉니다.
+1. `SoulCalibur5_PS3_KR_v0.91.zip` 을 풉니다.
 2. `한글패치_적용.bat` 을 실행하고 ① 게임 폴더(`PS3_GAME` 이 있는 폴더) ② RPCS3 폴더(업데이트·DLC 를 깔았을 때, 아니면 그냥 Enter)를 끌어다 놓습니다.
 3. 파일마다 원본 MD5 확인 → 원본 백업 → xdelta 적용 → 결과 MD5 확인 후 덮어씁니다.
    - 디스크: `text.cpk`·`cdata.cpk`

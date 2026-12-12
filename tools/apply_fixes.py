@@ -153,7 +153,13 @@ def main():
                 t2 = A4.replace(c[4], re.escape(o), n)
                 if t2 != c[4]: c[4] = t2; why[c[0]].append('낱말 통일 %s→%s' % (o, n)); spread += 1
     # 5·6
-    seen = set()
+    seen = set(); seen_s = set()
+    SERIES = {}
+    sp = os.path.join(ROOT, 'work', 'text', 'series_override.tsv')     # 번호 · 새 번역 · 이유
+    if os.path.exists(sp):
+        for ln in open(sp, encoding='utf-8-sig').read().splitlines()[1:]:
+            if ln.strip():
+                no, t_, w_ = (ln.split('\t') + ['', ''])[:3]; SERIES[no] = (t_, w_)
     for c in rows:
         t = c[4]
         t2 = A4.HANJA_PAREN.sub('', t)
@@ -165,8 +171,11 @@ def main():
         for a, b, r in manual.get(c[0], []):
             if a not in t: raise SystemExit('manual.tsv 찾기 실패 %s: %s' % (c[0], a))
             t = t.replace(a, b); why[c[0]].append('손질: ' + r); seen.add(c[0])
+        if c[0] in SERIES:                     # 12-11 시리즈 정식 표기 통일(soulcalibur-kr-patch tools/series_apply.py)
+            t = SERIES[c[0]][0]; why[c[0]].append('정식 표기: ' + SERIES[c[0]][1]); seen_s.add(c[0])
         c[4] = t
     assert seen == set(manual), '손질 번호 못 찾음 %s' % (set(manual) - seen)
+    assert seen_s == set(SERIES), '정식 표기 번호 못 찾음 %s' % (set(SERIES) - seen_s)
     os.makedirs(OUT, exist_ok=True)
     for f, head, cs in data:
         name = re.sub(r'_ko(?=\.tsv$)', '', os.path.basename(f))

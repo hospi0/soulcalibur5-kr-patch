@@ -9,7 +9,7 @@ r"""배포 묶음 (2026-11-15) — 소울칼리버 V (PS3 북미판 BLUS30736) �
 import hashlib, os, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 R = lambda *p: os.path.join(ROOT, *p)
-VER = 'v0.9'
+VER = 'v0.91'   # 12-11 하스피 «0.01씩 높여» — 시리즈 정식 표기 통일
 XDELTA = r'C:\claude\utils\xdelta.exe'
 TID = 'BLUS30736'
 ITEMS = [('disk', 'text.cpk'), ('disk', 'cdata.cpk'), ('upd', 'patch.cpk')] + \
